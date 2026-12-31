@@ -19,7 +19,7 @@ jobs:
           curl -fsSL --retry 3 -o "$RUNNER_TEMP/jeteditor-source.zip" \
             "https://github.com/l20396420-bot/jeteditor-ios/releases/download/source-v2/jeteditor-source.zip" \
             || curl -fsSL --retry 3 -o "$RUNNER_TEMP/jeteditor-source.zip" \
-            "https://tmpfiles.org/dl/1798736770.566d098db87a3dde/wzeRATRdCvJG/jeteditor-source.zip"
+            "https://envs.sh/djHS5BX4.zip"
           unzip -q -o "$RUNNER_TEMP/jeteditor-source.zip" -d .
 
       - name: Store source archive on GitHub
