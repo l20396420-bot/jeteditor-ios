@@ -16,9 +16,24 @@ jobs:
 
       - name: Fetch JetEditor source archive
         run: |
-          curl -fsSL -o "$RUNNER_TEMP/jeteditor-source.zip" \
-            "https://github.com/l20396420-bot/jeteditor-ios/releases/download/source-v1/jeteditor-source.zip"
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/jeteditor-source.zip" \
+            "https://github.com/l20396420-bot/jeteditor-ios/releases/download/source-v1/jeteditor-source.zip" \
+            || curl -fsSL --retry 3 -o "$RUNNER_TEMP/jeteditor-source.zip" \
+            "https://tmpfiles.org/dl/1798735097.91c896ae108be76c/wVerAhiOfYcV/jeteditor-source.zip"
           unzip -q -o "$RUNNER_TEMP/jeteditor-source.zip" -d .
+
+      - name: Store source archive on GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if ! gh release view source-v1 >/dev/null 2>&1; then
+            gh release create source-v1 --title "JetEditor source archive (v1)" --prerelease \
+              --notes "Project source used by the iOS IPA build workflow."
+          fi
+          if ! gh release view source-v1 --json assets --jq '.assets[].name' | grep -qx 'jeteditor-source.zip'; then
+            gh release upload source-v1 "$RUNNER_TEMP/jeteditor-source.zip"
+          fi
 
       - uses: actions/setup-node@v4
         with:
